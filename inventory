@@ -1,3 +1,5 @@
+# Ansible inventory file
+
 [webservers]
 node-1 ansible_host=192.168.74.135 ansible_user=node-1
 node-2 ansible_host=192.168.74.136 ansible_user=node_2
