@@ -1,0 +1,59 @@
+---
+
+- name: Files and directories 
+  hosts: all
+  become: true
+  tasks:  
+
+
+    - name: Create a directory if it does not exist
+      ansible.builtin.file:
+       path: /tmp/file1
+       state: directory
+       owner: root
+       group: root
+       mode: '0755'
+    
+    - name: check path file1 exist 
+      ansible.builtin.stat:
+       path: /tmp/file1
+      register: a
+ 
+    - name: show whether exist 
+      ansible.builtin.debug:
+       var: a.stat.exists
+       
+ 
+    - name: create a file 
+      ansible.builtin.file:
+       path: /tmp/file1/file.txt
+       state: touch
+       owner: james
+       group: james
+       mode: '0644'    
+      when: not a.stat.exists    
+
+    - name: create a happy new year message
+      ansible.builtin.template:
+       src: jordan/new_year
+       dest: /etc/jordan
+       owner: root
+       group: root
+       mode: '0644'
+       backup: yes
+
+    - name: copy a file 
+      ansible.builtin.copy:
+       src: jordan/new_year
+       dest: /etc/kellian
+       owner: james
+       group: james
+       mode: '0644'
+
+    - name: Storing in a path relative to the playbook
+      ansible.builtin.fetch:
+       src: /etc/kellian
+       dest: "./backup/{{ inventory_hostname }}/"
+       flat: true
+
+         
